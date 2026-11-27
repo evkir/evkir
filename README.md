@@ -29,6 +29,7 @@ ORCID [0009-0001-9871-2924](https://orcid.org/0009-0001-9871-2924)
 | **[CyberAI](https://github.com/evkir/CyberAI)** · Apache-2.0 | Offensive testing platform for MCP servers and LLM agents. Coordinated specialist agents, async recon, CVE enrichment with EPSS scoring, out-of-band finding validation, sealed subprocess execution |
 | **[mas-sentry-toolkit](https://github.com/evkir/mas-sentry-toolkit)** · AGPL-3.0 | Audits agentic systems over MCP, A2A, MQTT and AMQP. ABFP behavioural engine, MCP offensive audit module — tool poisoning, SSRF, path traversal — HTML and SARIF reporting. On [PyPI](https://pypi.org/project/mas-sentry-toolkit/) |
 | **[privilege-differential-drift](https://github.com/evkir/privilege-differential-drift)** · CC BY 4.0 / Apache-2.0 | The pre-registered study above: frozen task set, capability allowlists, power analysis, policy gate and hash-chained event journal, all under test |
+| **[hopscope](https://github.com/evkir/hopscope)** · Apache-2.0 | Adversarial measurement framework for authority creep in multi-hop A2A delegation chains. Four-agent reference system, three delegation attenuation levels (A0–A2), deterministic mandate enforcement, CIR/ESR/EXR metrics, behavioural measurements, SARIF 2.1.0 reporting and reproducible attack scenarios. |
 
 ## Other tooling
 
