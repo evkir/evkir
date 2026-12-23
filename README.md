@@ -76,4 +76,4 @@ Research, methodology and technical publications: [maseclab.com/research](https:
 
 ---
 
-[LinkedIn](https://www.linkedin.com/in/evgeny-kiryak/) · [ORCID](https://orcid.org/0009-0001-9871-2924) · [Hack The Box — Pro Hacker, Level 63](https://app.hackthebox.com/users/3039943)
+[LinkedIn](https://www.linkedin.com/in/evgeny-kiryak/) · [ORCID](https://orcid.org/0009-0001-9871-2924) · [Hack The Box — Pro Hacker](https://app.hackthebox.com/users/3039943)
