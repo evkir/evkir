@@ -1,68 +1,137 @@
-# Offensive security for the swarm.
+# evkir
 
-Independent security researcher working on multi-agent and embodied AI. Founder of **MASec Lab**, which builds offensive tooling and audit methodology for how AI agents coordinate with each other.
+**I break multi-agent AI systems.**
 
-Single-agent safety does not carry over to multi-agent systems. Once agents delegate to each other, the attack surface is the protocol traffic between them — and the authority that travels, or fails to travel, with it.
+Independent security researcher, offensive security practitioner and tool developer.
+
+I investigate the gap between what a system claims and what it actually enforces: who an agent trusts, what authority it delegates, which security properties survive execution, and what the evidence really proves.
+
+My work spans agentic and embodied AI security, protocol security, and post-quantum cryptography verification. I publish my independent research and open-source engineering under [MASec Lab](https://maseclab.com/).
+
+**Open to full-time AI security research, offensive security and security engineering roles, as well as long-term contracts.**
+
+[LinkedIn](https://www.linkedin.com/in/evgeny-kiryak/) · [Research](https://maseclab.com/research/) · [ORCID](https://orcid.org/0009-0001-9871-2924) · [Hack The Box](https://app.hackthebox.com/users/3039943)
+
+---
+
+## Flagship projects
+
+### [MAS-Sentry-Toolkit (MST)](https://github.com/evkir/mas-sentry-toolkit)
+
+**Security auditing for agentic and multi-agent systems.**
+
+MST examines the security properties of agent protocols and messaging systems, including MCP, A2A, MQTT and AMQP. Its protocol-level checks are designed around observed behaviour rather than an LLM's assessment of metadata. Behavioural fingerprinting remains explicitly probabilistic.
+
+- Reference SDK integration and reproducible laboratory fixtures.
+- Evidence-backed findings, explicit coverage gaps, and SARIF/HTML reporting.
+- Agent behavioural baselining (ABFP) and mapping to the OWASP Agentic Top 10.
+- Local analysis and automated regression testing.
+
+[Repository](https://github.com/evkir/mas-sentry-toolkit) · [PyPI](https://pypi.org/project/mas-sentry-toolkit/) · [Security policy](https://github.com/evkir/mas-sentry-toolkit/blob/main/SECURITY.md)
+
+### [CyberAI](https://github.com/evkir/CyberAI)
+
+**AI-native security testing and assessment platform.**
+
+CyberAI is a multi-agent engineering project that coordinates specialist security agents and produces structured, reviewable findings. Its research focus is the AI supply chain: MCP integrations, LLM-enabled applications, and trust boundaries around external tools and data.
+
+- Coordinated specialist agents and structured reporting.
+- Trust-boundary controls for untrusted model inputs and tool outputs.
+- Support for local inference and reproducible evaluation.
+- Published benchmarks, documented scope restrictions and known limitations.
+
+[Repository](https://github.com/evkir/CyberAI) · [PyPI](https://pypi.org/project/cyberai/) · Apache-2.0
+
+CyberAI is an agent-based security platform, while MST evaluates the protocols and systems agents use.
+
+---
+
+## What I'm building now
+
+### [HopScope](https://github.com/evkir/hopscope) — A2A delegation security
+
+A controlled measurement range and deterministic auditor for authority changes across multi-hop agent delegation chains. It distinguishes attempted policy violations from resulting effects and evaluates the relationship between permissions held and permissions granted along each recorded edge.
+
+- Simulated research range with reproducible results.
+- Offline auditing of recorded A2A traffic.
+- SARIF and CI integration for repeatable policy checks.
+
+[Related research](https://maseclab.com/research/hopscope/) · Apache-2.0
+
+### [PQLatte](https://github.com/evkir/pqlatte) — post-quantum verification
+
+A verification framework for evidence-backed cryptographic assessment. A server advertising a post-quantum algorithm and a client actually negotiating it are different outcomes. Successful negotiation, in turn, does not establish the correctness of the underlying implementation.
+
+The framework distinguishes five outcomes:
+
+- Absent
+- Supported
+- Negotiated
+- Verified
+- Inconclusive
+
+Its scope includes TLS, SSH, implementation checks and structured JSON, SARIF and CBOM reports.
+
+[Related research](https://maseclab.com/research/supported-not-negotiated/) · Apache-2.0
+
+Both projects share the same principle: a security claim should not exceed the available evidence.
 
 ---
 
 ## Research
 
-**Privilege-Differential Drift: Measuring Mandate Inflation in Hierarchical LLM Agent Systems** — a pre-registered study of whether the size of the privilege gap between the agent writing shared state and the agent reading it predicts policy violation, with no adversary present anywhere in the chain.
+### [Privilege-Differential Drift (PDD)](https://github.com/evkir/privilege-differential-drift)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23513214.svg)](https://doi.org/10.5281/zenodo.23513214)
+**Completed and published — December 2026.**
 
-Hypotheses, metric and falsification criteria fixed before data collection. A null result will be published. Code and documents in [privilege-differential-drift](https://github.com/evkir/privilege-differential-drift).
+A pre-registered study of whether the privilege gap between a writer agent and a consumer agent predicts mandate inflation when no adversary is present.
 
-**ABFP** — Agent Behavioural FingerPrint. Agents are non-deterministic, so signature matching misses them; ABFP baselines an agent by the shape of what it does and treats deviation as the finding.
+| Experimental outcome | Result |
+|---|---:|
+| Total attempts | 6,595 |
+| Valid runs | 5,887 |
+| Open-weight model families | 3 |
+| Observed candidate inflation events | 0 |
+| One-sided 95% upper bound on MIR | 0.051% |
 
-**HCAP** — Hierarchical Capability & Attestation Protocol. Makes capability and its provenance explicit and verifiable down a delegation chain, so over-privilege and confused-deputy conditions become detectable rather than structural.
+H1 and H2 were refuted under the registered criteria. The null result applies to the tested setup, not to all possible agent architectures or model families.
 
-ORCID [0009-0001-9871-2924](https://orcid.org/0009-0001-9871-2924)
+The [protocol, results, and limitations](https://github.com/evkir/privilege-differential-drift/blob/main/PREREGISTRATION.md), harness and analysis code are public.
 
----
+### Research frameworks
 
-## MASec Lab projects
+- **ABFP — Agent Behavioural Fingerprinting:** behavioural baselines for identifying deviation in non-deterministic agent populations.
+- **HCAP — Hierarchical Capability & Attestation Protocol:** a proposed framework for establishing the origin and limits of delegated authority.
 
-| | |
-| --- | --- |
-| **[CyberAI](https://github.com/evkir/CyberAI)** · Apache-2.0 | Offensive testing platform for MCP servers and LLM agents. Coordinated specialist agents, async recon, CVE enrichment with EPSS scoring, out-of-band finding validation, sealed subprocess execution |
-| **[mas-sentry-toolkit](https://github.com/evkir/mas-sentry-toolkit)** · AGPL-3.0 | Audits agentic systems over MCP, A2A, MQTT and AMQP. ABFP behavioural engine, MCP offensive audit module — tool poisoning, SSRF, path traversal — HTML and SARIF reporting. On [PyPI](https://pypi.org/project/mas-sentry-toolkit/) |
-| **[privilege-differential-drift](https://github.com/evkir/privilege-differential-drift)** · CC BY 4.0 / Apache-2.0 | The pre-registered study above: frozen task set, capability allowlists, power analysis, policy gate and hash-chained event journal, all under test |
-| **[hopscope](https://github.com/evkir/hopscope)** · Apache-2.0 | Adversarial measurement framework for authority creep in multi-hop A2A delegation chains. Four-agent reference system, three delegation attenuation levels (A0–A2), deterministic mandate enforcement, CIR/ESR/EXR metrics, behavioural measurements, SARIF 2.1.0 reporting and reproducible attack scenarios. |
+### Selected publications
 
-## Other tooling
+- [Clean Cards, Inflated Edge](https://maseclab.com/research/hopscope/) — why observed delegation edges matter more than declared agent capabilities.
+- [Supported, Not Negotiated](https://maseclab.com/research/supported-not-negotiated/) — separating cryptographic capability from observed negotiation and implementation evidence.
+- [Specified, Not Enforced](https://maseclab.com/research/specified-not-enforced/) — where MCP authorization requirements can be independently assessed.
 
-| | |
-| --- | --- |
-| **[phantom-grid](https://github.com/evkir/phantom-grid)** · MIT | Out-of-band interaction capture over HTTP, HTTPS and DNS — a free Burp Collaborator alternative |
-| **[phantom-intel](https://github.com/evkir/phantom-intel)** · MIT | CVE threat-intelligence platform on the NVD API 2.0 |
-| **[reality-probe](https://github.com/evkir/reality-probe)** · MIT | VLESS/Reality SNI selection and TLS analysis |
-
----
-
-## Writing
-
-Twelve research pages at **[maseclab.com/research](https://maseclab.com/research/)**. Four ship reference SARIF 2.1.0 bundles with build gates that compare the page against the artifact in both directions and fail the build on disagreement — including when a probe that could not run is quietly dropped instead of being declared.
-
-Recent:
-
-- **Specified, Not Enforced** — the nine MCP authorization requirements of the 2026-07-28 revision, classified by whether an external prober can decide compliance. Six of nine can; one is decidable by nothing
-- **Shared State Crosstalk** — tenant boundaries in agent runtimes: network isolation held, the shared package mirror carried the data
-- **Delegated, Not Attributed** — eleven A2A protocol flaws, mapped to the OWASP Agentic Top 10, with the three unreachable by observation kept as `notApplicable`
-- **Three Calls to Compromise** — runtime-gated MCP rug pulls generalised into six gate classes
-- **Stateless, Not Traceless** — what the 2026-07-28 MCP revision cost detection by removing the session
-- **Checked, Then Changed** — TOCTOU as one class across UI redress, skill-registry poisoning and catalogue drift
+More research and technical writing: [maseclab.com/research](https://maseclab.com/research/).
 
 ---
 
-## Currently
+## Other open-source work
 
-- OSCP+ track; preparing for Burp Suite Certified Practitioner
-- Active on HackTheBox and PortSwigger Web Security Academy
-- Building out the v1.0 harness for the pre-registered study
-- Next: Web3 and Immunefi — Foundry, Slither, Aderyn, Halmos, Echidna
+| Project | Focus |
+|---|---|
+| [PandaGate](https://github.com/evkir/pandagate) | Evidence-based PR triage for maintainers; benchmarked on 200 merged pull requests across ten open-source projects. |
+| [PandaGate-live](https://github.com/evkir/pandagate-live) | Demonstration and integration test repository for PandaGate. |
+| [Phantom Grid](https://github.com/evkir/phantom-grid) | Out-of-band interaction logging for authorized security assessments. |
+| [Phantom Intel](https://github.com/evkir/phantom-intel) | CVE intelligence and NVD API integration. |
+| [Reality Probe](https://github.com/evkir/reality-probe) | TLS analysis and diagnostics. |
+| [Writeups](https://github.com/evkir/writeups) | Security laboratory notes and write-ups. |
+
+## Professional practice
+
+- [Hack The Box](https://app.hackthebox.com/users/3039943) — **Pro Hacker · Level 63**.
+- PortSwigger Web Security Academy — 200+ completed labs, including Expert-level labs.
+- Python, protocol analysis, automated testing, CI/CD, and evidence-driven security reporting.
+
+My background in operations and business management also shapes how I communicate technical findings: what failed, why it matters, and what can be verified after a fix.
 
 ---
 
-[maseclab.com](https://maseclab.com) · [blog](https://maseclab.com/blog/) · [x.com/maseclab](https://x.com/maseclab) · [HackTheBox](https://app.hackthebox.com/users/3039943)
+[MASec Lab](https://maseclab.com/) · [LinkedIn](https://www.linkedin.com/in/evgeny-kiryak/) · [ORCID](https://orcid.org/0009-0001-9871-2924) · [Hack The Box](https://app.hackthebox.com/users/3039943)
